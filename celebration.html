@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOYO BARELY HERE - Coming Soon!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .celebration-container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .celebration-container h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: bounce 2s infinite;
+        }
+
+        .cake-emoji {
+            font-size: 5rem;
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="celebration-container">
+        <div class="cake-emoji">🎂</div>
+        <h1>🎉 KOYO BARELY HERE IS COMING OUT IN ONE DAY!!!! 🎉</h1>
+    </div>
+
+    <script>
+        // Create confetti pieces
+        function createConfetti() {
+            const colors = ['#ff0000', '#0000ff', '#ff69b4', '#00ff00', '#ffff00', '#9370db'];
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 5000);
+        }
+
+        // Add CSS animation for falling confetti
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Create initial burst of confetti
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => createConfetti(), i * 30);
+        }
+
+        // Continue creating confetti throughout the page
+        setInterval(() => {
+            createConfetti();
+        }, 200);
+    </script>
+</body>
+</html>
