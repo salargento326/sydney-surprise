@@ -14,11 +14,41 @@
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
             font-family: Arial, sans-serif;
             overflow: hidden;
+        }
+
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px 0;
+            position: absolute;
+            top: 0;
+        }
+
+        .marquee-text {
+            font-size: 2rem;
+            font-weight: bold;
+            white-space: nowrap;
+            animation: scroll 8s linear infinite;
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
         }
 
         .celebration-container {
@@ -69,6 +99,10 @@
     </style>
 </head>
 <body>
+    <div class="marquee-container">
+        <div class="marquee-text">Yo it's gonna be good</div>
+    </div>
+
     <div class="celebration-container">
         <div class="cake-emoji">🎂</div>
         <h1>🎉 KOYO BARELY HERE IS COMING OUT IN ONE DAY!!!! 🎉</h1>
